@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dofus Guessr</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Dofus Guessr</h1>
+    <div id="player-badge" class="muted"></div>
+  </header>
+  <main>
+    <section id="view-join" class="card">
+      <h2>Rejoindre la partie</h2>
+      <form id="join-form" class="row">
+        <input id="pseudo" maxlength="20" placeholder="Ton pseudo" autocomplete="off" required>
+        <button type="submit">Rejoindre</button>
+      </form>
+      <p id="join-error" class="error"></p>
+    </section>
+
+    <section id="view-game" hidden>
+      <div class="card" id="waiting-card">
+        <p id="banner" class="muted">Connexion…</p>
+      </div>
+
+      <div class="card" id="round-panel" hidden>
+        <div id="timer"></div>
+        <div id="round-image">
+          <img id="round-img" alt="Lieu à trouver">
+        </div>
+        <h3>Où se trouve ce lieu ? Clique sur la bonne case :</h3>
+        <canvas id="map-canvas" class="map"></canvas>
+        <p id="guess-status" class="muted"></p>
+      </div>
+
+      <div class="card" id="reveal-panel" hidden>
+        <h2>Résultat de la manche</h2>
+        <div class="row">
+          <img id="reveal-img" alt="Lieu de la manche">
+          <canvas id="reveal-canvas" class="map static"></canvas>
+        </div>
+        <div id="reveal-results"></div>
+      </div>
+
+      <div class="card" id="final-panel" hidden>
+        <h2>Classement final</h2>
+        <p class="muted">La partie a été terminée par l'administrateur.</p>
+        <ol id="final-list" class="final"></ol>
+      </div>
+
+      <div class="card" id="scores-panel">
+        <h2>Scores</h2>
+        <ol id="scores-list" class="scores-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/player.js"></script>
+</body>
+</html>

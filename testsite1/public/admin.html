@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dofus Guessr — Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Dofus Guessr — Admin</h1>
+    <a href="/" class="muted" style="color: var(--muted)">Voir la page joueur</a>
+  </header>
+  <main>
+    <section id="view-login" class="card">
+      <h2>Espace administrateur</h2>
+      <form id="login-form" class="row">
+        <input type="password" id="admin-password" placeholder="Mot de passe admin" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p id="login-error" class="error"></p>
+    </section>
+
+    <section id="view-admin" hidden>
+      <div class="card">
+        <h2>Fond de carte</h2>
+        <div class="row">
+          <input type="file" id="map-file" accept="image/*">
+          <label>Colonnes <input type="number" id="map-cols" value="14" min="1" max="80" style="width: 70px"></label>
+          <label>Lignes <input type="number" id="map-rows" value="10" min="1" max="80" style="width: 70px"></label>
+          <button id="map-upload">Charger la carte</button>
+        </div>
+        <div id="map-preview-wrap" hidden>
+          <canvas id="map-preview" class="map static"></canvas>
+          <p class="muted" id="map-info"></p>
+          <p id="marking-hint" class="error" hidden>Clique sur la carte pour définir la réponse de l'image sélectionnée.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Banque d'images</h2>
+        <div class="row">
+          <input type="file" id="image-files" accept="image/*" multiple>
+          <button id="images-upload">Envoyer</button>
+          <span class="muted" id="images-info"></span>
+        </div>
+        <p class="muted">Pour chaque image, clique sur « Définir » puis sur la bonne case de la carte. Seules les images avec une réponse définie peuvent servir en manche.</p>
+        <div id="image-list" class="image-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Partie</h2>
+        <div class="row">
+          <select id="round-image-select"><option value="">Image aléatoire</option></select>
+          <button id="start-round">Lancer la manche</button>
+          <button id="end-round" class="secondary">Couper la manche</button>
+          <button id="next-round" class="secondary">Manche suivante</button>
+          <button id="end-game" class="danger">Terminer la partie</button>
+          <button id="reset-scores" class="secondary">Réinitialiser les scores</button>
+        </div>
+        <p class="muted" id="game-info"></p>
+        <p id="admin-error" class="error"></p>
+      </div>
+
+      <div class="card" id="admin-live" hidden>
+        <h2>En direct</h2>
+        <div class="row">
+          <img id="live-img" alt="Image de la manche">
+          <canvas id="live-canvas" class="map static"></canvas>
+        </div>
+        <div id="live-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
